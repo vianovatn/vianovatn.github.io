@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Via Nova, agence de voyage en Tunisie</title>
+<meta name="claude:search" content="Site vitrine de Via Nova, agence de voyage en Tunisie. On y découvre les voyages organisés, le traitement de dossiers de visa et la réservation d’hôtels, puis on prépare une demande à envoyer par WhatsApp. Fond bleu nuit et orange.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#fff;--ink:#10284B;--soft:#eef2f8;--hero:#10284B;--on:#fff;--accent:#FF8A3D;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1a31;--ink:#eaf0fa;--soft:#142a4b;--hero:#10284B;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1a31;--ink:#eaf0fa;--soft:#142a4b;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,sans-serif}
+.w{max-width:960px;margin:auto;padding:0 20px}
+header{background:var(--hero);color:var(--on);padding:20px 0 64px}
+nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+nav b{font-size:22px}
+nav a{color:var(--on);margin-left:16px}
+h1{font-size:clamp(36px,8vw,68px);line-height:1.1;margin:56px 0 16px;max-width:13em}
+h2{font-size:28px;margin:0 0 20px}
+h3{margin:0 0 4px;font-size:20px}
+section{padding:48px 0}
+.btn{display:inline-block;background:var(--accent);color:#10284B;font:600 16px Poppins,sans-serif;padding:13px 24px;border:0;border-radius:30px;text-decoration:none;cursor:pointer}
+.s{border-top:2px solid var(--soft);padding:20px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 32px}
+.s p{margin:0}
+form{display:grid;gap:14px;max-width:520px;background:var(--soft);padding:24px;border-radius:16px}
+label{display:grid;gap:4px;font-weight:600}
+input,select,textarea{font:inherit;padding:11px;border:1px solid #7b8aa5;border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+footer{padding:28px 0;background:var(--hero);color:var(--on)}
+</style>
+</head>
+<body>
+<header><div class="w">
+<nav><b>✦ Via Nova</b><div><a href="#services">Services</a><a href="#contact">Contact</a></div></nav>
+<h1>Votre prochain voyage commence à Tunis</h1>
+<p>Voyages organisés, dossiers de visa et hôtels, avec un seul interlocuteur.</p>
+<a class="btn" href="#contact">Demander un devis</a>
+</div></header>
+<main class="w">
+<section id="services">
+<h2>Nos services</h2>
+<div class="s"><h3>Voyages organisés</h3><p>Des séjours en groupe préparés de A à Z : programme, transport et hébergement.</p></div>
+<div class="s"><h3>Traitement de dossiers</h3><p>Nous vous aidons à réunir et vérifier les documents de votre demande de visa. La décision revient au consulat.</p></div>
+<div class="s"><h3>Hôtels</h3><p>Réservation d’hôtels en Tunisie et à l’étranger, selon vos dates et votre budget.</p></div>
+</section>
+<section id="contact">
+<h2>Demandez votre devis</h2>
+<form id="f">
+<label>Nom<input id="n" required autocomplete="name"></label>
+<label>Service<select id="s"><option>Voyage organisé</option><option>Dossier visa</option><option>Hôtel</option></select></label>
+<label>Destination et dates<textarea id="d" rows="3" required></textarea></label>
+<button class="btn">Préparer le message</button>
+<div id="out" aria-live="polite"></div>
+</form>
+</section>
+</main>
+<footer><div class="w">Via Nova, Tunis. Téléphone : [VOTRE NUMÉRO]. Adresse : [VOTRE ADRESSE].</div></footer>
+<script>
+const NUM=''; // numéro WhatsApp, ex : 216XXXXXXXX
+document.getElementById('f').addEventListener('submit',e=>{
+e.preventDefault();
+const v=id=>document.getElementById(id).value;
+const msg=`Bonjour Via Nova, je suis ${v('n')}. Service : ${v('s')}. ${v('d')}`;
+const out=document.getElementById('out');
+out.textContent='';
+if(!NUM){out.textContent='Numéro WhatsApp pas encore ajouté. Votre message : '+msg;return}
+const a=document.createElement('a');
+a.className='btn';a.target='_blank';a.rel='noopener';
+a.href='https://wa.me/'+NUM+'?text='+encodeURIComponent(msg);
+a.textContent='Envoyer sur WhatsApp';
+out.append(a);
+});
+</script>
+</body>
+</html>
